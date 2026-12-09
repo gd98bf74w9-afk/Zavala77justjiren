@@ -25,3 +25,9 @@ video-agent/.tmp/
 videos/**/renders/
 videos/**/*.mp4
 videos/**/*.mov
+
+# Fichiers intermédiaires des montages (régénérables)
+video-agent/edits/**/titles/t*/
+video-agent/edits/**/work/
+video-agent/inspirations/
+video-agent/.tmp/
