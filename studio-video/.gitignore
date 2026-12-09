@@ -1,0 +1,27 @@
+# STUDIO VIDEO AI
+# Le .gitignore racine du dépôt exclut tout dossier bin/ : on réintègre les binaires du moteur short-editing.
+!.claude/skills/short-editing/engine/bin/
+
+# Dépendances et fichiers générés par les moteurs (après installation)
+node_modules/
+.claude/skills/short-editing/.runtime/
+.claude/skills/short-editing/assets/music/*.mp3
+.claude/skills/short-editing/assets/icons/*.png
+.claude/skills/short-editing/assets/icons/glyph/
+.DS_Store
+*.log
+
+# Secrets
+.env
+**/.env
+
+# Rushes et rendus (jamais versionnés)
+video-agent/**/*.mp4
+video-agent/**/*.mov
+video-agent/**/*.m4a
+video-agent/**/*.wav
+video-agent/**/*.mp3
+video-agent/.tmp/
+videos/**/renders/
+videos/**/*.mp4
+videos/**/*.mov
