@@ -1238,12 +1238,17 @@ async def list_models(request: Request) -> ModelListResponse:
     if not model_ids:
         model_ids = await list_local_models()
 
-    # Cloud-only deployments (e.g. Render with --engine cloud) have no local
-    # models, and the browser UI cannot use the desktop-only Cloud Models tab.
-    # Expose the server's configured model so the web picker is not empty.
+    # Cloud deployments (e.g. Render with --engine cloud) may have no local
+    # models, or only discovered ones that need extra keys, and the browser UI
+    # cannot use the desktop-only Cloud Models tab. Always expose the server's
+    # configured model so the web picker offers (and auto-selects) it.
     configured_model = getattr(request.app.state, "model", "")
-    if not model_ids and configured_model and configured_model in known_models:
-        model_ids = [configured_model]
+    if (
+        configured_model
+        and configured_model in known_models
+        and configured_model not in model_ids
+    ):
+        model_ids = [configured_model] + model_ids
 
     # Keep embed-only models out of the chat model picker. They still work for
     # memory/retrieval via the embedder path; putting them in /v1/models made
